@@ -1,0 +1,121 @@
+/* Recanto do Sagrado Coração de Jesus — folha de estilos única (HTML5 + CSS3, sem JS) */
+:root{
+  --navy:#1f3a5f; --navy-dark:#142840; --cream:#fbf6ee; --sand:#f1e7d6;
+  --terra:#a84a22; --terra-dark:#86391a; --gold:#d6a640; --ink:#25272b; --muted:#555a63;
+  --white:#fff; --radius:16px; --shadow:0 6px 22px rgba(20,40,64,.12); --header-h:108px;
+  --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--cream)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--terra-dark)}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--navy-dark);margin:0 0 .6em}
+h1{font-size:clamp(2rem,6vw,3.4rem)} h2{font-size:clamp(1.6rem,4vw,2.3rem)} h3{font-size:1.2rem}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--white);color:var(--navy-dark);padding:.6rem 1rem;z-index:200;border-radius:8px}
+.skip-link:focus{left:8px}
+.container{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+
+/* Cabeçalho fixo */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:100;background:var(--navy-dark);color:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.header-inner{display:flex;flex-direction:column;gap:.1rem;padding:.55rem 0 0}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--white);text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1rem;line-height:1.2}
+.brand svg{flex:none;width:34px;height:34px}
+.site-nav ul{list-style:none;margin:0;padding:.2rem 0 .5rem;display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.site-nav a{display:block;white-space:nowrap;color:var(--white);text-decoration:none;font-size:.95rem;font-weight:600;padding:.45rem .8rem;border-radius:999px;min-height:40px;line-height:1.7}
+.site-nav a:hover{background:rgba(255,255,255,.16)}
+.site-nav a[aria-current="page"],.site-nav a.cta{background:var(--gold);color:var(--navy-dark)}
+.site-header :focus-visible{outline-color:var(--white)}
+
+/* Destaque */
+.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:center;color:var(--white);padding:calc(var(--header-h) + 2.5rem) 0 3.5rem;overflow:hidden;background:var(--navy-dark)}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,40,64,.93) 8%,rgba(20,40,64,.72) 55%,rgba(20,40,64,.4))}
+.hero .container{position:relative;z-index:1}
+.hero h1{color:var(--white);max-width:16ch}
+.hero .eyebrow{color:var(--gold)}
+.hero p.lead{font-size:1.2rem;max-width:36rem}
+.eyebrow{display:block;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:.6rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;text-align:center;min-height:48px}
+.btn-primary{background:var(--gold);color:var(--navy-dark)} .btn-primary:hover{background:#e6b955}
+.btn-dark{background:var(--navy);color:var(--white)} .btn-dark:hover{background:var(--navy-dark)}
+.btn-outline{border-color:currentColor;color:inherit} .btn-outline:hover{background:rgba(255,255,255,.15)}
+
+/* Seções */
+.section{padding:4.2rem 0}
+.section.alt{background:var(--sand)}
+.section.dark{background:var(--navy);color:var(--white)}
+.section.dark h2,.section.dark h3{color:var(--white)}
+.section.dark .eyebrow{color:var(--gold)}
+.section.dark a{color:#ffe2a8}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.grid{display:grid;gap:1.4rem}
+.cols-2{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr}
+.card{background:var(--white);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);border-top:5px solid var(--gold)}
+.card h3{margin-bottom:.4em}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.section.dark .card{background:rgba(255,255,255,.1);box-shadow:none;border-top-color:var(--gold)}
+figure{margin:0}
+figure img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+.section.dark figcaption{color:#dbe4f0}
+
+/* Linha do tempo */
+.timeline{list-style:none;margin:1.4rem 0 0;padding:0 0 0 1.4rem;border-left:3px solid var(--gold)}
+.timeline li{position:relative;margin-bottom:1.2rem}
+.timeline li::before{content:"";position:absolute;left:-1.95rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--terra);border:3px solid var(--cream)}
+.timeline strong{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--navy-dark)}
+.check{list-style:none;margin:0 0 1rem;padding:0}
+.check li{position:relative;padding-left:1.8rem;margin-bottom:.45rem}
+.check li::before{content:"";position:absolute;left:0;top:.5em;width:.9rem;height:.5rem;border-left:3px solid var(--terra);border-bottom:3px solid var(--terra);transform:rotate(-45deg)}
+.section.dark .check li::before{border-color:var(--gold)}
+.notice{background:var(--white);border-left:5px solid var(--terra);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
+.data-list{margin:0;display:grid;gap:.9rem}
+.data-list dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.data-list dd{margin:0;font-size:1.1rem;font-weight:600;word-break:break-word}
+.contact-card address{font-style:normal}
+
+/* Rodapé */
+.site-footer{background:var(--navy-dark);color:#dbe4f0;text-align:center;padding:1.6rem 0;font-size:.92rem}
+.site-footer p{margin:.2rem 0}
+.site-footer a{color:#ffe2a8}
+
+/* Página de links */
+.links-page{background:linear-gradient(180deg,var(--navy-dark) 0,var(--navy) 340px,var(--cream) 340px);min-height:100vh}
+.links-wrap{width:min(520px,100% - 2rem);margin-inline:auto;padding:2rem 0 2.5rem}
+.profile{text-align:center;color:var(--white);margin-bottom:1.6rem}
+.profile .emblem{width:92px;height:92px;margin:0 auto .8rem;background:var(--cream);border-radius:50%;padding:16px;box-shadow:0 0 0 4px var(--gold)}
+.profile h1{color:var(--white);font-size:1.55rem;margin-bottom:.3rem}
+.profile p{margin:0;color:#e5ecf5}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.link-btn{display:flex;align-items:center;gap:.9rem;background:var(--white);color:var(--navy-dark);text-decoration:none;padding:1rem 1.1rem;border-radius:var(--radius);box-shadow:var(--shadow);border-left:6px solid var(--gold);min-height:64px}
+.link-btn:hover{background:var(--sand);transform:translateY(-2px)}
+.link-btn .ico{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:1.2rem}
+.link-btn strong{display:block;line-height:1.25}
+.link-btn small{display:block;color:var(--muted);line-height:1.3}
+.link-btn.back{background:transparent;box-shadow:none;border:2px solid var(--navy);border-left-width:2px;justify-content:center;font-weight:700}
+.links-page .site-footer{background:transparent;color:var(--muted);padding-bottom:2rem}
+.links-page .site-footer a{color:var(--terra-dark)}
+
+@media (min-width:768px){
+  body{font-size:1.1rem}
+  .cols-2{grid-template-columns:1fr 1fr;align-items:center}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .section{padding:5rem 0}
+}
+@media (min-width:1024px){
+  :root{--header-h:72px}
+  .header-inner{flex-direction:row;align-items:center;justify-content:space-between;padding:.6rem 0}
+  .brand{font-size:1.1rem}
+  .site-nav ul{padding:0;overflow:visible}
+  .cards.four{grid-template-columns:repeat(4,1fr)}
+  .cards.three{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.link-btn{transition:none}.link-btn:hover{transform:none}}
+@media (prefers-reduced-motion:no-preference){.link-btn{transition:transform .15s,background .15s}}
+.section.dark .data-list dt{color:#dbe4f0}
